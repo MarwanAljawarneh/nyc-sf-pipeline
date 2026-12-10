@@ -3,6 +3,7 @@ name: Python CI
 on:
   push:
     branches:
+      - main
       - refactor/pipeline-structure-and-ci
   pull_request:
     branches:
