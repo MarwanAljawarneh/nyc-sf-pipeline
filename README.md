@@ -1,6 +1,6 @@
 # NYC vs SF Cost & Quality of Life Pipeline
 
-A daily ELT pipeline that compares New York City and San Francisco across weather, housing, and cost of living — orchestrated with Apache Airflow, warehoused in PostgreSQL (Supabase), and visualized in a live Streamlit dashboard.
+A daily ELT pipeline that compares New York City and San Francisco across weather, housing, and cost of living — orchestrated with Apache Airflow, warehoused in PostgreSQL (Supabase).
 
 ---
 
@@ -8,7 +8,7 @@ A daily ELT pipeline that compares New York City and San Francisco across weathe
 
 ```
 Open-Meteo API  ──┐
-Zillow ZORI CSV ──┼──▶ Airflow (Docker) ──▶ Supabase (Postgres) ──▶ Streamlit
+Zillow ZORI CSV ──┼──▶ Airflow (Docker) ──▶ Supabase (Postgres)
 BLS CPI API     ──┘
 ```
 
@@ -19,7 +19,6 @@ BLS CPI API     ──┘
 | Orchestration | Apache Airflow (Docker) |
 | Extraction | Python, Requests, Polars |
 | Warehouse | Supabase (PostgreSQL) |
-| Dashboard | Streamlit |
 | Dependency Management | uv |
 | Logging | Loguru |
 
@@ -90,31 +89,6 @@ docker-compose up -d
 | `weather_pipeline` | `@daily` | Pulls temperature and precipitation for NYC and SF |
 | `housing_pipeline` | `@monthly` | Pulls median observed rent from Zillow ZORI |
 | `cpi_pipeline` | `@monthly` | Pulls Consumer Price Index from BLS API |
-
-## Dashboard
-
-A live interactive dashboard is available here:
-
-👉 https://nyc-sf-pipeline.streamlit.app/
-
-The dashboard visualizes key comparisons between New York City and San Francisco across:
-
-- 🌤️ Daily weather (temperature & precipitation)
-- 🏠 Median rent trends over time
-- 📈 Cost of living (CPI) trends
-
-Built with Streamlit and connected directly to a PostgreSQL warehouse (Supabase), the dashboard reflects data processed through the full ELT pipeline.
-
-### Features
-- Real-time data updates from scheduled Airflow pipelines
-- Clean side-by-side city comparison
-- Interactive time-series visualizations
-- Cached queries for fast performance
-
-### Tech Highlights
-- Streamlit for frontend visualization
-- Polars for fast in-memory data processing
-- PostgreSQL (Supabase) as the serving layer
 
 ## Author
 
