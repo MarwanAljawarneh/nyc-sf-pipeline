@@ -1,6 +1,6 @@
 # NYC vs SF Cost & Quality of Life Pipeline
 
-A daily ELT pipeline that compares New York City and San Francisco across weather, housing, and cost of living — orchestrated with Apache Airflow, warehoused in PostgreSQL (Supabase), transformed with dbt, and visualized in a live Streamlit dashboard.
+A daily ELT pipeline that compares New York City and San Francisco across weather, housing, and cost of living — orchestrated with Apache Airflow, warehoused in PostgreSQL (Supabase), and visualized in a live Streamlit dashboard.
 
 ---
 
@@ -8,7 +8,7 @@ A daily ELT pipeline that compares New York City and San Francisco across weathe
 
 ```
 Open-Meteo API  ──┐
-Zillow ZORI CSV ──┼──▶ Airflow (Docker) ──▶ Supabase (Postgres) ──▶ dbt ──▶ Streamlit
+Zillow ZORI CSV ──┼──▶ Airflow (Docker) ──▶ Supabase (Postgres) ──▶ Streamlit
 BLS CPI API     ──┘
 ```
 
@@ -19,7 +19,6 @@ BLS CPI API     ──┘
 | Orchestration | Apache Airflow (Docker) |
 | Extraction | Python, Requests, Polars |
 | Warehouse | Supabase (PostgreSQL) |
-| Transformation | dbt Core |
 | Dashboard | Streamlit |
 | Dependency Management | uv |
 | Logging | Loguru |
